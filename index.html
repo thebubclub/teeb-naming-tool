@@ -113,27 +113,26 @@ footer .px{font-size:10px;color:var(--yel);line-height:2}
   <div class="bar"><span>1. ORDER YOUR ITEM</span><span>&#9662;</span></div>
   <div class="in">
    <div class="presets" role="group" aria-label="Examples">
-    <button type="button" class="btn s" data-p="chips">New chips</button>
-    <button type="button" class="btn s" data-p="mash">Mashup</button>
-    <button type="button" class="btn s" data-p="dessert">Dessert</button>
-    <button type="button" class="btn s" data-p="bfast">Breakfast</button>
-    <button type="button" class="btn s" data-p="collab">Collab</button>
+    <button type="button" class="btn s" data-p="mash">Random mashup</button>
+    <button type="button" class="btn s" data-p="dessert">Random dessert</button>
+    <button type="button" class="btn s" data-p="bfast">Random breakfast</button>
+    <button type="button" class="btn s" data-p="collab">Random collab</button>
    </div>
    <table class="form"><tbody>
-    <tr><th><label for="base">What is it?</label><span class="hint">Any word: chips, taco, smoothie</span></th><td><input type="text" id="base" list="bases"></td></tr>
+    <tr><th><label for="base">What is it?</label><span class="hint">Any word: chips, taco, smoothie</span></th><td><input type="text" id="base" list="bases" placeholder="Type any item to start"></td></tr>
     <tr><th><label for="base2">Mash it with?</label><span class="hint">Optional second item</span></th><td><input type="text" id="base2" list="bases" placeholder="e.g. quesadilla"></td></tr>
     <tr><th><label for="cat">Category</label></th><td><select id="cat"><option value="handheld">Handheld</option><option value="bowl">Bowl / plate</option><option value="snack">Side / snack</option><option value="dessert">Dessert</option><option value="drink">Drink</option><option value="sauce">Sauce / dip</option><option value="other">Other</option></select></td></tr>
     <tr><th><label for="shell">Shell or wrapper twist</label><span class="hint">Pick or type your own</span></th><td><input type="text" id="shell" list="shells" placeholder="none"></td></tr>
     <tr><th><label for="protein">Protein</label></th><td><input type="text" id="protein" list="proteins" placeholder="none"></td></tr>
     <tr><th>Traits</th><td><div class="chk" id="traits"></div></td></tr>
     <tr><th>Flavors</th><td><div class="chk" id="flavs"></div><input type="text" id="flavx" placeholder="Other flavors, comma separated" style="margin-top:6px" aria-label="Other flavors"></td></tr>
-    <tr><th><label for="heat">Heat</label></th><td><div class="rng"><input type="range" id="heat" min="1" max="5"><output id="heato"></output></div></td></tr>
-    <tr><th><label for="load">Loadedness</label></th><td><div class="rng"><input type="range" id="load" min="1" max="5"><output id="loado"></output></div></td></tr>
+    <tr><th><label for="heat">Heat</label></th><td><div class="rng"><input type="range" id="heat" min="1" max="5" value="1"><output id="heato"></output></div></td></tr>
+    <tr><th><label for="load">Loadedness</label></th><td><div class="rng"><input type="range" id="load" min="1" max="5" value="1"><output id="loado"></output></div></td></tr>
     <tr><th><label for="line">Line or vibe</label></th><td><select id="line"><option value="core">Core menu</option><option value="cantina">Cantina (premium)</option><option value="fresco">Fresco (lighter)</option><option value="power">Power (protein)</option><option value="baja">Baja</option><option value="breakfast">Breakfast</option><option value="latenight">Late night</option><option value="value">Value menu</option></select></td></tr>
     <tr><th><label for="brand">Brand partner</label><span class="hint">Optional</span></th><td><input type="text" id="brand" placeholder="e.g. Takis"></td></tr>
     <tr><th><label for="price">Price tier</label></th><td><select id="price"><option value="value">Value</option><option value="core">Core</option><option value="premium">Premium</option><option value="box">Box / combo</option></select></td></tr>
     <tr><th><label for="launch">Launch type</label></th><td><select id="launch"><option value="perm">Permanent</option><option value="lto">Limited time</option></select></td></tr>
-    <tr><th><label for="desc">One-line description</label><span class="hint">Tiebreaker only</span></th><td><input type="text" id="desc"></td></tr>
+    <tr><th><label for="desc">One-line description</label><span class="hint">Tiebreaker only</span></th><td><input type="text" id="desc" placeholder="e.g. Crunchy chips dusted in spicy nacho seasoning"></td></tr>
    </tbody></table>
    <datalist id="bases"><option value="taco"><option value="burrito"><option value="quesadilla"><option value="chalupa"><option value="gordita"><option value="crunchwrap"><option value="nachos"><option value="enchilada"><option value="tostada"><option value="chips"><option value="fries"><option value="pizza"><option value="bowl"><option value="churro"><option value="waffle"><option value="slider"><option value="freeze"></datalist>
    <datalist id="shells"><option value="none"><option value="crunchy shell"><option value="fried shell"><option value="toasted cheese"><option value="brand chip shell"><option value="protein as shell"><option value="double layer"><option value="waffle"><option value="flatbread"><option value="stuffed crust"></datalist>
@@ -145,7 +144,7 @@ footer .px{font-size:10px;color:var(--yel);line-height:2}
   <div class="bar y"><span>2. TODAY'S CHAMPION</span><span id="count">000000</span></div>
   <div class="champ">
    <div class="lbl">&#9733; #1 NAME &#9733;</div>
-   <div id="cname">...</div>
+   <div id="cname">Your name goes here</div>
    <div><span id="ctag" class="tag"></span><span id="cscore" class="score"></span></div>
    <p id="why"></p>
    <div class="meters" id="meters"></div>
@@ -273,11 +272,13 @@ $("traits").innerHTML=TRAITS.map(t=>`<label><input type="checkbox" name="trait" 
 $("flavs").innerHTML=FLAVS.map(t=>`<label><input type="checkbox" name="flav" value="${t}">${t}</label>`).join("");
 const GUIDE=[["mash","Two items fused into one coined word, start of one plus end of the other.","Quesarito, Enchirito, Quesalupa"],["adj","A texture or flavor word leads the base item.","Cheesy Gordita Crunch, Crunchy Taco, Spicy Potato Soft Taco"],["sup","Base item plus Supreme means more toppings.","Crunchwrap Supreme, Taco Supreme, Burrito Supreme"],["line","A lifestyle or regional line word goes up front.","Cantina Chicken Bowl, Fresco Soft Taco, Power Menu Bowl"],["pro","The protein leads the name.","Steak Quesadilla, Chicken Chipotle Melt"],["shell","The shell or wrapper is the hero.","Naked Chicken Chalupa, Toasted Cheddar Chalupa, Double Decker Taco"],["collab","A partner brand is stamped on.","Doritos Locos Tacos, Cheetos Crunchwrap Slider, Cinnabon Delights"],["size","Size and value words signal more or less.","XXL Grilled Stuft Burrito, Beefy 5-Layer Burrito, Big Box"],["hyb","A non-Mexican food word gets borrowed.","Mexican Pizza, Nacho Fries, Waffle Taco"],["heat","Heat and sauce words call out the burn.","Volcano Taco, Fiery Doritos Locos Tacos"],["hype","Limited-time hype words.","Grilled Stuft Burrito, Cheesy Roll Up, Chicken Chipotle Melt"]];
 $("gbody").innerHTML=GUIDE.map(([k,h,e])=>`<tr><td><span class="tag" style="background:${BK[k][1]}">${BK[k][0]}</span></td><td>${h}</td><td><em>${e}</em></td></tr>`).join("");
-const PRE={chips:{base:"chips",base2:"",cat:"snack",shell:"none",protein:"",traits:["crunchy","dippable","shareable"],flavs:["nacho cheese","spicy"],flavx:"",heat:3,load:2,line:"core",brand:"",price:"value",launch:"lto",desc:"Crunchy tortilla chips dusted in spicy nacho seasoning"},
- mash:{base:"chalupa",base2:"quesadilla",cat:"handheld",shell:"toasted cheese",protein:"steak",traits:["cheesy","grilled","handheld"],flavs:["chipotle","creamy"],flavx:"",heat:2,load:4,line:"cantina",brand:"",price:"premium",launch:"lto",desc:"A chalupa shell grilled shut like a quesadilla with steak and melty cheese"},
- dessert:{base:"churro",base2:"waffle",cat:"dessert",shell:"none",protein:"",traits:["sweet","crunchy","shareable"],flavs:["cinnamon"],flavx:"caramel",heat:1,load:3,line:"latenight",brand:"",price:"value",launch:"lto",desc:"Churro dough pressed in a waffle iron with caramel dip"},
- bfast:{base:"burrito",base2:"",cat:"handheld",shell:"stuffed crust",protein:"sausage",traits:["handheld","grilled","stuffed"],flavs:["creamy","smoky"],flavx:"",heat:2,load:4,line:"breakfast",brand:"",price:"core",launch:"perm",desc:"Grilled breakfast burrito stuffed with sausage, egg and hash browns"},
- collab:{base:"taco",base2:"",cat:"handheld",shell:"brand chip shell",protein:"beef",traits:["crunchy","cheesy"],flavs:["spicy","lime"],flavx:"",heat:5,load:3,line:"core",brand:"Takis",price:"core",launch:"lto",desc:"A taco shell made from rolled chili lime chips"}};
+const pick=a=>a[Math.floor(Math.random()*a.length)],some=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n),ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const HAND=["taco","burrito","quesadilla","chalupa","gordita","crunchwrap","enchilada","tostada","nachos","chimichanga","flauta","taquito","empanada","fries","pizza","slider","bowl","wrap","flatbread","tamale"];
+const GEN={
+ mash:()=>{const[a,b]=some(HAND,2);return{base:a,base2:b,cat:"handheld",shell:pick(["none","crunchy shell","toasted cheese","fried shell","double layer","protein as shell"]),protein:pick(["beef","chicken","steak","bean","potato","chorizo"]),traits:some(["cheesy","grilled","handheld","crunchy","stuffed","layered"],ri(1,3)),flavs:some(["nacho cheese","chipotle","creamy","spicy","smoky","ranch"],ri(1,2)),flavx:"",heat:ri(1,4),load:ri(2,5),line:pick(["core","cantina","value","latenight"]),brand:"",price:pick(["core","premium","value"]),launch:"lto",desc:`A ${a} and ${b} mashed into one`}},
+ dessert:()=>{const a=pick(["churro","sopapilla","cookie","brownie","donut","sundae","cinnamon twist","empanada","cheesecake bite","pudding cup"]);return{base:a,base2:pick(["","","waffle","taco","quesadilla","crunchwrap","nachos"]),cat:"dessert",shell:pick(["none","none","crunchy shell","waffle","fried shell"]),protein:"",traits:["sweet",...some(["crunchy","soft","shareable","dippable","stuffed","layered"],ri(1,2))],flavs:some(["cinnamon","creamy"],ri(0,2)),flavx:some(["caramel","chocolate","strawberry","dulce de leche","horchata","vanilla","churro sugar"],ri(1,2)).join(", "),heat:1,load:ri(1,4),line:pick(["core","latenight","value"]),brand:"",price:pick(["value","core","box"]),launch:pick(["lto","perm"]),desc:""}},
+ bfast:()=>{const a=pick(["burrito","crunchwrap","taco","quesadilla","bowl","toast","sandwich","hash brown"]);return{base:a,base2:pick(["","","waffle","pancake","biscuit","hash brown"]),cat:"handheld",shell:pick(["none","stuffed crust","waffle","toasted cheese","double layer"]),protein:pick(["sausage","bacon","steak","chorizo","potato","egg"]),traits:some(["handheld","grilled","stuffed","cheesy","layered","soft"],ri(1,3)),flavs:some(["creamy","smoky","spicy","chipotle","garlic"],ri(1,2)),flavx:pick(["","","maple","jalapeno"]),heat:ri(1,3),load:ri(2,5),line:"breakfast",brand:"",price:pick(["value","core","box"]),launch:pick(["lto","perm"]),desc:""}},
+ collab:()=>{const br=pick(["Takis","Funyuns","Flamin Hot","Pop-Tarts","Cap'n Crunch","Pringles","Kool-Aid","Sour Patch","Hot Cheetos","Lay's"]);return{base:pick(HAND),base2:"",cat:pick(["handheld","snack"]),shell:pick(["brand chip shell","brand chip shell","crunchy shell","none"]),protein:pick(["beef","chicken","steak","none"]),traits:some(["crunchy","cheesy","shareable","handheld","dippable"],ri(1,3)),flavs:some(["spicy","lime","nacho cheese","ranch","sweet chili"],ri(1,2)),flavx:"",heat:ri(1,5),load:ri(1,4),line:pick(["core","latenight","value"]),brand:br,price:pick(["core","value","box"]),launch:"lto",desc:""}}};
 let seed=7,cooked=0;try{cooked=+localStorage.getItem("teebCooked")||0}catch(e){}
 function setForm(p){for(const k of ["base","base2","cat","shell","protein","flavx","heat","load","line","brand","price","launch","desc"])$(k).value=p[k];
  document.querySelectorAll("input[name=trait]").forEach(i=>i.checked=p.traits.includes(i.value));
@@ -294,7 +295,13 @@ function why(c,f){const A=adjs(f);return{mash:f.base2?`You mashed ${f.base} with
  hype:f.lto?`A limited-time launch boosts hype words.`:`Hype words fit a loud launch.`}[c.k]}
 const meter=(l,v,m)=>`<div class="m"><b><span>${l}</span><span>${Math.round(v)}/${m}</span></b><div class="track"><div class="fill" style="width:${Math.round(v/m*100)}%"></div></div></div>`;
 let champ="";
-function run(bump){const f=readForm(),{W,top,count}=rank(f,seed);$("heato").textContent=f.heat+"/5";$("loado").textContent=f.load+"/5";
+function empty(){$("heato").textContent=$("heat").value+"/5";$("loado").textContent=$("load").value+"/5";champ="";
+ $("cname").textContent="Your name goes here";$("ctag").textContent="";$("ctag").style.background="none";$("cscore").textContent="";
+ $("why").textContent="Type what your item is in the form to start, or hit a Random button.";$("meters").innerHTML="";$("fried").textContent="";
+ $("count").textContent="COOKED "+String(cooked).padStart(6,"0");
+ $("ranks").innerHTML=[2,3,4,5].map(i=>`<tr><td class="rk">#${i}</td><td><span class="nm" style="color:#b9a3cc">? ? ?</span></td><td class="sc"></td></tr>`).join("");
+ $("weights").innerHTML=Object.keys(BK).map(k=>`<div class="wrow"><span>${BK[k][0]}</span><div class="track"><div class="fill" style="width:0%"></div></div><span>0.0</span></div>`).join("")}
+function run(bump){if(!$("base").value.trim())return empty();const f=readForm(),{W,top,count}=rank(f,seed);$("heato").textContent=f.heat+"/5";$("loado").textContent=f.load+"/5";
  if(bump){cooked+=count;try{localStorage.setItem("teebCooked",cooked)}catch(e){}}
  $("count").textContent="COOKED "+String(cooked).padStart(6,"0");$("fried").textContent=`${count} FRIED`;
  const c=top[0];if(!c){$("cname").textContent="Add a base word";return}
@@ -306,13 +313,13 @@ function run(bump){const f=readForm(),{W,top,count}=rank(f,seed);$("heato").text
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",1800)}
 $("lab").addEventListener("input",()=>run(false));$("lab").addEventListener("change",()=>run(false));
 $("lab").addEventListener("submit",e=>e.preventDefault());
-document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{setForm(PRE[b.dataset.p]);seed=7;run(true)}));
-$("reroll").addEventListener("click",()=>{seed=Math.floor(Math.random()*1e9);run(true);toast("FRESH BATCH!")});
-$("copy").addEventListener("click",()=>{navigator.clipboard.writeText(champ).then(()=>toast("COPIED: "+champ),()=>toast("Copy blocked, select the name"))});
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{setForm(GEN[b.dataset.p]());seed=Math.floor(Math.random()*1e9);run(true)}));
+$("reroll").addEventListener("click",()=>{if(!$("base").value.trim())return toast("Type an item first");seed=Math.floor(Math.random()*1e9);run(true);toast("FRESH BATCH!")});
+$("copy").addEventListener("click",()=>{if(!champ)return toast("Nothing to copy yet");navigator.clipboard.writeText(champ).then(()=>toast("COPIED: "+champ),()=>toast("Copy blocked, select the name"))});
 const TACO=["...g..r..g..o..g.r....","..ggogggrggggoggggrg..",".gggggggggggggggggggg.","kYYYYYYYYYYYYYYYYYYYYk","kYYYWWYYYYYYYYYWWYYYYk",".kYYWKYYYYYYYYYWKYYYk.",".kYYYYYYYYYYYYYYYYYYk.","..kYOYYYKYYYYKYYYOYk..","..kYYYYYYKKKKYYYYYYk..","...kYYOYYYYYYYYOYYk...","....kkYYYYYYYYYYkk....","......kkkkkkkkkk......"];
 const PC={Y:"#ffd23f",O:"#f28c28",g:"#3ec94a",r:"#e8333a",o:"#ffb000",k:"#1a0526",W:"#fff",K:"#000"};
 $("taco").innerHTML=TACO.map((row,y)=>[...row].map((c,x)=>PC[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${PC[c]}"/>`:"").join("")).join("");
-setForm(PRE.chips);run(false);
+run(false);
 }
 </script>
 </body>
