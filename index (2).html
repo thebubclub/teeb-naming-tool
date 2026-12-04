@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEEB Product Naming Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, goofy, 1998 fast-food homepage run through an 8-bit console
+   IDEA: a drive-thru menu board crossed with a GeoCities table layout; you "order" a name
+   PICTURE: the champion name on a lit menu-board panel with a pixel taco mascot
+   COLOUR and TYPE: tiled deep purple, magenta frames, hot yellow; Press Start 2P + VT323
+   LAYOUT: header and marquee, bevelled nav bar, form table left, results board right, bucket guide, footer */
+:root{color-scheme:dark;--bg:#2b0548;--pur:#5b1490;--mag:#e5007e;--yel:#ffe600;--ink:#1a0526;--panel:#f6edff;--line:#120020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:21px/1.25 "VT323",monospace;overflow-x:clip;
+ background:#2b0548 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' shape-rendering='crispEdges'%3E%3Crect width='48' height='48' fill='%232b0548'/%3E%3Cpath fill='%233d0a66' d='M0 0h24v24H0zM24 24h24v24H24z'/%3E%3Cpath fill='%23e5007e' d='M10 10h4v4h-4zM34 34h4v4h-4z'/%3E%3Cpath fill='%23ffe600' d='M36 10h2v2h-2zM12 36h2v2h-2z'/%3E%3C/svg%3E")}
+.px{font-family:"Press Start 2P",monospace}
+.wrap{max-width:1100px;margin:0 auto;padding:14px max(2vw,8px) 30px}
+.frame{background:var(--panel);border:4px solid;border-color:#fff #6b3a8f #6b3a8f #fff;box-shadow:0 0 0 3px var(--line),6px 6px 0 3px #000}
+header.frame{background:linear-gradient(#7a1cc0,#4a0d7c);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;padding:16px 20px}
+#taco{width:clamp(88px,14vw,150px);height:auto;image-rendering:pixelated}
+h1{margin:0;font:clamp(18px,3.6vw,38px)/1.25 "Press Start 2P",monospace;color:var(--yel);text-shadow:3px 3px 0 var(--mag),6px 6px 0 #000;text-wrap:balance}
+.sub{margin:10px 0 0;font-size:22px;color:#ffd6f2}
+.sub b{color:var(--yel)}
+.marq{margin-top:12px;background:#000;color:var(--yel);border:3px inset #888;overflow:hidden;white-space:nowrap;font:13px/2.4 "Press Start 2P",monospace}
+.marq span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.blink{animation:bl 1s steps(1) infinite;color:var(--mag)}
+@keyframes bl{50%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.marq span{animation:none;padding-left:12px}.blink{animation:none}}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn{font:12px/1.4 "Press Start 2P",monospace;background:var(--yel);color:var(--ink);border:4px solid;border-color:#fffbb0 #8a7a00 #8a7a00 #fffbb0;padding:12px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:active{border-color:#8a7a00 #fffbb0 #fffbb0 #8a7a00;transform:translate(1px,1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px dashed var(--mag);outline-offset:2px}
+.btn.m{background:var(--mag);color:#fff;border-color:#ff8ccc #7a0043 #7a0043 #ff8ccc}
+.btn.s{padding:8px 10px;font-size:10px;min-height:36px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+.bar{background:var(--mag);color:#fff;font:13px/1.5 "Press Start 2P",monospace;padding:10px 12px;border-bottom:3px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bar.y{background:var(--yel);color:var(--ink)}
+.in{padding:12px 14px}
+table{border-collapse:collapse;width:100%}
+.form th{text-align:left;vertical-align:top;font-weight:normal;width:38%;padding:9px 10px 9px 0;color:var(--pur);font-size:20px}
+.form td{padding:7px 0;border-bottom:2px dotted #c9a8e6}
+.form tr:last-child td{border:0}
+.hint{display:block;font-size:17px;color:#6b5a7a}
+input[type=text],select{width:100%;font:20px "VT323",monospace;padding:6px 8px;min-height:40px;background:#fff;color:var(--ink);border:3px solid;border-color:#6b3a8f #fff #fff #6b3a8f;border-radius:0}
+input[type=range]{width:100%;accent-color:var(--mag);height:32px}
+.chk{display:flex;flex-wrap:wrap;gap:4px 12px}
+.chk label{display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--mag)}
+.rng{display:flex;align-items:center;gap:10px}.rng output{font:14px "Press Start 2P",monospace;color:var(--mag);min-width:48px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+#results{position:sticky;top:12px}
+.champ{background:#120020;color:#fff;padding:18px 16px 16px;text-align:center;border-bottom:3px solid var(--line);background-image:radial-gradient(circle at 50% 0,#5b1490,transparent 70%)}
+.champ .lbl{font:11px "Press Start 2P",monospace;color:var(--yel);letter-spacing:1px}
+#cname{font:clamp(22px,3.4vw,36px)/1.3 "Press Start 2P",monospace;color:var(--yel);text-shadow:3px 3px 0 var(--mag);margin:14px 0 10px;overflow-wrap:anywhere;text-wrap:balance}
+.tag{display:inline-block;font:10px/1.6 "Press Start 2P",monospace;padding:4px 7px;color:#fff;border:2px solid #000;vertical-align:middle;white-space:nowrap}
+.score{font:13px "Press Start 2P",monospace;color:#fff;margin-left:8px}
+#why{font-size:20px;color:#ffd6f2;margin:12px 0 4px}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:12px;text-align:left}
+.m b{font-weight:normal;font-size:18px;color:#d9c2ef;display:flex;justify-content:space-between}
+.track{height:14px;background:#2d0d47;border:2px solid #000;background-image:repeating-linear-gradient(90deg,transparent 0 9px,#000 9px 11px)}
+.fill{height:100%;background:repeating-linear-gradient(90deg,var(--yel) 0 9px,transparent 9px 11px)}
+.cact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ranks td{padding:9px 8px;border-bottom:2px solid #d8c0ee;vertical-align:middle}
+.ranks .rk{font:14px "Press Start 2P",monospace;color:var(--mag);width:44px}
+.ranks .nm{font-size:24px;font-weight:bold;overflow-wrap:anywhere}
+.ranks .sc{text-align:right;font:12px "Press Start 2P",monospace;white-space:nowrap}
+.ranks .warn{display:block;font-size:16px;color:#a0005a}
+.wt{padding:4px 0}
+.wrow{display:grid;grid-template-columns:11em minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:18px}
+.wrow .track{height:12px;background-color:#e7d6f6;border-color:#6b3a8f;background-image:none}
+.wrow .fill{background:var(--mag)}
+.wrow span:last-child{text-align:right;font:11px "Press Start 2P",monospace}
+.note{font-size:17px;color:#6b5a7a;margin:8px 0 0}
+section{margin-top:24px}
+.guide th{background:var(--pur);color:var(--yel);font:11px/1.6 "Press Start 2P",monospace;text-align:left;padding:10px}
+.guide td{padding:10px;border:2px solid #d8c0ee;vertical-align:top}
+.guide td:first-child{font-weight:bold;color:var(--pur);white-space:nowrap}
+.guide em{font-style:normal;color:#a0005a}
+footer{margin-top:22px;text-align:center;color:#ffd6f2;font-size:19px}
+footer .px{font-size:10px;color:var(--yel);line-height:2}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:var(--yel);border:3px solid var(--yel);font:11px "Press Start 2P",monospace;padding:12px 14px;display:none;z-index:9}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}#results{position:static;order:-1}}
+@media(max-width:600px){body{font-size:20px}header.frame{grid-template-columns:1fr;justify-items:center;text-align:center}
+ .form th,.form td{display:block;width:100%;padding:4px 0}.form th{padding-top:12px}.form td{border-bottom:2px dotted #c9a8e6;padding-bottom:10px}
+ .meters{grid-template-columns:minmax(0,1fr)}.wrow{grid-template-columns:8.5em minmax(0,1fr) 2.2em;font-size:17px}
+ .guide thead{display:none}.guide tr{display:grid;padding:8px 0;border-bottom:3px solid #d8c0ee}.guide td{border:0;padding:3px 10px;white-space:normal!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="frame">
+ <svg id="taco" viewBox="0 0 22 13" shape-rendering="crispEdges" role="img" aria-label="Pixel taco mascot"></svg>
+ <div>
+  <h1>TEEB PRODUCT NAMING TOOL</h1>
+  <p class="sub">Describe any new menu item. We run it through <b>11 naming buckets</b> and serve the <b>top 5</b>. <span class="blink">NEW!</span></p>
+  <div class="marq" aria-hidden="true"><span>★ NOW FRYING: NAMES ★ WORKS FOR ITEMS THAT DON'T EXIST YET ★ CHIPS? DESSERT? DRINKS? BRING IT ★ 11 BUCKETS ★ SYLLABLE BLENDER ONLINE ★ BEST VIEWED IN 800x600 ★</span></div>
+ </div>
+</header>
+
+<nav aria-label="Sections">
+ <a class="btn" href="#lab">Name lab</a>
+ <a class="btn" href="#results">Top 5</a>
+ <a class="btn" href="#guide">Bucket guide</a>
+ <a class="btn m" href="#about">About</a>
+</nav>
+
+<div class="grid">
+ <form id="lab" class="frame" autocomplete="off">
+  <div class="bar"><span>1. ORDER YOUR ITEM</span><span>&#9662;</span></div>
+  <div class="in">
+   <div class="presets" role="group" aria-label="Examples">
+    <button type="button" class="btn s" data-p="chips">New chips</button>
+    <button type="button" class="btn s" data-p="mash">Mashup</button>
+    <button type="button" class="btn s" data-p="dessert">Dessert</button>
+    <button type="button" class="btn s" data-p="bfast">Breakfast</button>
+    <button type="button" class="btn s" data-p="collab">Collab</button>
+   </div>
+   <table class="form"><tbody>
+    <tr><th><label for="base">What is it?</label><span class="hint">Any word: chips, taco, smoothie</span></th><td><input type="text" id="base" list="bases"></td></tr>
+    <tr><th><label for="base2">Mash it with?</label><span class="hint">Optional second item</span></th><td><input type="text" id="base2" list="bases" placeholder="e.g. quesadilla"></td></tr>
+    <tr><th><label for="cat">Category</label></th><td><select id="cat"><option value="handheld">Handheld</option><option value="bowl">Bowl / plate</option><option value="snack">Side / snack</option><option value="dessert">Dessert</option><option value="drink">Drink</option><option value="sauce">Sauce / dip</option><option value="other">Other</option></select></td></tr>
+    <tr><th><label for="shell">Shell or wrapper twist</label><span class="hint">Pick or type your own</span></th><td><input type="text" id="shell" list="shells" placeholder="none"></td></tr>
+    <tr><th><label for="protein">Protein</label></th><td><input type="text" id="protein" list="proteins" placeholder="none"></td></tr>
+    <tr><th>Traits</th><td><div class="chk" id="traits"></div></td></tr>
+    <tr><th>Flavors</th><td><div class="chk" id="flavs"></div><input type="text" id="flavx" placeholder="Other flavors, comma separated" style="margin-top:6px" aria-label="Other flavors"></td></tr>
+    <tr><th><label for="heat">Heat</label></th><td><div class="rng"><input type="range" id="heat" min="1" max="5"><output id="heato"></output></div></td></tr>
+    <tr><th><label for="load">Loadedness</label></th><td><div class="rng"><input type="range" id="load" min="1" max="5"><output id="loado"></output></div></td></tr>
+    <tr><th><label for="line">Line or vibe</label></th><td><select id="line"><option value="core">Core menu</option><option value="cantina">Cantina (premium)</option><option value="fresco">Fresco (lighter)</option><option value="power">Power (protein)</option><option value="baja">Baja</option><option value="breakfast">Breakfast</option><option value="latenight">Late night</option><option value="value">Value menu</option></select></td></tr>
+    <tr><th><label for="brand">Brand partner</label><span class="hint">Optional</span></th><td><input type="text" id="brand" placeholder="e.g. Takis"></td></tr>
+    <tr><th><label for="price">Price tier</label></th><td><select id="price"><option value="value">Value</option><option value="core">Core</option><option value="premium">Premium</option><option value="box">Box / combo</option></select></td></tr>
+    <tr><th><label for="launch">Launch type</label></th><td><select id="launch"><option value="perm">Permanent</option><option value="lto">Limited time</option></select></td></tr>
+    <tr><th><label for="desc">One-line description</label><span class="hint">Tiebreaker only</span></th><td><input type="text" id="desc"></td></tr>
+   </tbody></table>
+   <datalist id="bases"><option value="taco"><option value="burrito"><option value="quesadilla"><option value="chalupa"><option value="gordita"><option value="crunchwrap"><option value="nachos"><option value="enchilada"><option value="tostada"><option value="chips"><option value="fries"><option value="pizza"><option value="bowl"><option value="churro"><option value="waffle"><option value="slider"><option value="freeze"></datalist>
+   <datalist id="shells"><option value="none"><option value="crunchy shell"><option value="fried shell"><option value="toasted cheese"><option value="brand chip shell"><option value="protein as shell"><option value="double layer"><option value="waffle"><option value="flatbread"><option value="stuffed crust"></datalist>
+   <datalist id="proteins"><option value="none"><option value="beef"><option value="chicken"><option value="steak"><option value="bean"><option value="potato"><option value="chorizo"><option value="sausage"><option value="shrimp"></datalist>
+  </div>
+ </form>
+
+ <div id="results" class="frame" aria-live="polite">
+  <div class="bar y"><span>2. TODAY'S CHAMPION</span><span id="count">000000</span></div>
+  <div class="champ">
+   <div class="lbl">&#9733; #1 NAME &#9733;</div>
+   <div id="cname">...</div>
+   <div><span id="ctag" class="tag"></span><span id="cscore" class="score"></span></div>
+   <p id="why"></p>
+   <div class="meters" id="meters"></div>
+   <div class="cact">
+    <button type="button" class="btn" id="reroll">Reroll the fryer</button>
+    <button type="button" class="btn m" id="copy">Copy name</button>
+   </div>
+  </div>
+  <div class="bar"><span>RUNNERS-UP</span><span id="fried"></span></div>
+  <table class="ranks"><tbody id="ranks"></tbody></table>
+  <div class="bar y"><span>HOW YOUR ANSWERS SCORED EACH BUCKET</span></div>
+  <div class="in"><div id="weights"></div>
+   <p class="note">Each name scores on bucket fit (40), sayability (20), length (15) and how Taco Bell it sounds (25). Exact matches with real menu items are thrown out.</p></div>
+ </div>
+</div>
+
+<section id="guide" class="frame">
+ <div class="bar"><span>3. THE 11 NAMING BUCKETS</span><span>20 YEARS OF MENU</span></div>
+ <div class="in">
+  <table class="guide"><thead><tr><th>Bucket</th><th>How it works</th><th>Real menu anchors</th></tr></thead><tbody id="gbody"></tbody></table>
+ </div>
+</section>
+
+<section id="about" class="frame">
+ <div class="bar y"><span>ABOUT THIS TOOL</span></div>
+ <div class="in">
+  <p style="margin:0 0 10px">Nothing is limited to known menu items. Type any base word and the tool describes it by traits. A syllable blender fuses two words, keeping the start of the first and the end of the second, the way Quesa + rito makes Quesarito. A word builder adds Spanish-style endings (-itos, -adilla, -arito) and signature words like Crunch, Locos and Grande. Real menu items are only used as style anchors and to catch clashes.</p>
+ </div>
+</section>
+
+<footer>
+ <p class="px">BEST VIEWED IN 800x600 &middot; NETSCAPE 4.0 OR LATER</p>
+ <p>A fan-made naming toy. Not affiliated with or endorsed by Taco Bell. Real item names are trademarks of their owners.</p>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/*ENGINE*/
+const MENU=["Crunchwrap Supreme","Quesarito","Enchirito","Quesalupa","Chalupa Supreme","Cheesy Gordita Crunch","Doritos Locos Tacos","Doritos Locos Taco","Nacho Fries","Mexican Pizza","Naked Chicken Chalupa","Beefy 5-Layer Burrito","Burrito Supreme","Taco Supreme","Nachos BellGrande","Nachos Supreme","Cantina Bowl","Cantina Chicken Bowl","Cantina Chicken Taco","Power Menu Bowl","Fresco Soft Taco","Crunchy Taco","Soft Taco","Double Decker Taco","Grilled Stuft Burrito","XXL Grilled Stuft Burrito","Cheesy Bean and Rice Burrito","Spicy Potato Soft Taco","Chicken Chipotle Melt","Steak Quesadilla","Chicken Quesadilla","Cheese Quesadilla","Cinnabon Delights","Cinnamon Twists","Waffle Taco","Breakfast Crunchwrap","Cheetos Crunchwrap Slider","Crunchwrap Slider","Volcano Taco","Volcano Burrito","Fiery Doritos Locos Tacos","Toasted Cheddar Chalupa","Smothered Burrito","Big Box","Cravings Box","Cheesy Roll Up","Baja Blast","Mexican Pizza","Gordita Supreme","Taco Party Pack","Cheesy Fiesta Potatoes","Chalupa","Gordita","Crunchwrap","Quesadilla","Taco","Burrito","Nachos","Meximelt","Fritos","Doritos","Cheetos","Takis","Cinnabon","Freeze"];
+const MEX=new Set("taco burrito quesadilla chalupa gordita enchilada tostada chimichanga nacho crunchwrap quesarito tamale churro empanada flauta taquito elote salsa queso fajita torta sopapilla quesalupa enchirito meximelt".split(" "));
+const SIG=["crunch","locos","cantina","fire","grande","supreme","loaded","melt","stacker","volcano","diablo","baja","fresco","stuft","nacho","cheesy","beefy","xxl","naked","decker","cravings","fiery"];
+const BK={mash:["Portmanteau mashup","#e5007e"],adj:["Adjective + base","#7a1cc0"],sup:["Base + Supreme","#b8860b"],line:["Sub-brand prefix","#0a7d6b"],pro:["Protein-forward","#a0402a"],shell:["Shell as gimmick","#d35400"],collab:["Brand collab","#1f5fbf"],size:["Size and value","#5a6b00"],hyb:["Food-hybrid borrowing","#8e2470"],heat:["Heat and sauce","#c0001a"],hype:["Limited-time hype","#444"]};
+const LINES={core:[],cantina:["Cantina"],fresco:["Fresco"],power:["Power","Power Menu"],baja:["Baja"],breakfast:["Breakfast","Sunrise"],latenight:["Midnight","Late Night"],value:["Value","Cravings"]};
+const ADJ={cheesy:"Cheesy",crunchy:"Crunchy",spicy:"Spicy",smoky:"Smoky",creamy:"Creamy",chipotle:"Chipotle",ranch:"Ranch","nacho cheese":"Nacho Cheese",lime:"Zesty Lime",cinnamon:"Cinnamon",garlic:"Garlic","sweet chili":"Sweet Chili",grilled:"Grilled",stuffed:"Stuft",sweet:"Sweet",layered:"Layered",soft:"Soft"};
+const HEAT={3:["Spicy","Zesty"],4:["Fiery","Fire","Diablo"],5:["Volcano","Diablo","Ghost Pepper","Inferno"]};
+const tc=s=>s.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const chunks=w=>w.toLowerCase().replace(/[^a-z]/g,"").match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy]+$)?/g)||[w.toLowerCase()];
+const lastW=s=>s.trim().split(/\s+/).pop(), firstW=s=>s.trim().split(/\s+/)[0];
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function join(h,t){if(/^([^aeiouy])\1/.test(t))t=t.slice(1);if(h.slice(-1)===t[0])t=t.slice(1);if(/[aeiou]$/.test(h)&&/^[aeiou]/.test(t))t=t.slice(1);return h+t}
+function blends(a,b){const A=chunks(firstW(a)),B=chunks(lastW(b)),out=[];
+ for(let h=1;h<=Math.min(3,A.length);h++)for(let t=1;t<=Math.min(2,B.length);t++){
+  const hd=A.slice(0,h).join(""),tl=B.slice(-t).join("");if(hd.length<4||tl.length<3)continue;const w=join(hd,tl);
+  if(w.length>=6&&w.length<=12&&w!==a.toLowerCase()&&w!==b.toLowerCase()&&!/(.)\1\1/.test(w))out.push(w)}
+ return out}
+function suffixes(w,plural){let s=lastW(w).toLowerCase().replace(/[^a-z]/g,"");if(s.length>4)s=s.replace(/e?s$/,"");s=s.replace(/[aeiouy]+$/,"");if(s.length<2)return[];
+ return(plural?["itos","itas"]:["ito","ita"]).concat(["adilla","arito"]).map(x=>s+x)}
+function adjs(f){const seen=new Set(),out=[];for(const x of f.flavors.concat(f.traits)){const k=x.toLowerCase();const a=ADJ[k]||(f.flavors.includes(x)?tc(x):null);if(a&&!seen.has(a)){seen.add(a);out.push(a)}}return out}
+const isMex=w=>w.toLowerCase().split(/\s+/).some(x=>MEX.has(x)||MEX.has(x.replace(/e?s$/,"")));
+function weights(f){const P=prot(f),A=adjs(f),has=t=>f.traits.includes(t),sh=shellWords(f,"X");
+ const W={mash:f.base2?9:(f.lto?5:4),adj:2+A.length*1.6,sup:(f.load-2)*2.5+(f.price==="premium"?2:0),line:LINES[f.line]&&LINES[f.line].length?8:0,
+  pro:P?5+(f.price==="premium"?1:0):0,shell:sh.length?7:0,collab:f.brand?9.5:0,
+  size:(f.load>=4?3:0)+(has("shareable")?3:0)+(f.price==="value"||f.price==="box"?4:0),
+  hyb:(!isMex(f.base)||(f.base2&&!isMex(f.base2)))?6.5:1.5,heat:f.heat>=3?(f.heat-2)*3:0,hype:f.lto?6.5:1.5};
+ for(const k in W)W[k]=Math.max(0,Math.min(10,W[k]));return W}
+const prot=f=>f.protein&&!/^(none|no|-)$/i.test(f.protein)?tc(f.protein):"";
+function shellWords(f,B){const s=(f.shell||"").toLowerCase().trim(),P=prot(f)||"Chicken",Br=f.brand||"Nacho";
+ if(!s||s==="none"||s==="standard")return[];
+ const M={"crunchy shell":[`Crunchy ${B}`,`${B} Crunch`],"fried shell":[`Fried ${B}`,`Puffy ${B}`],"toasted cheese":[`Toasted Cheddar ${B}`,`Cheese-Crust ${B}`,`Crispy Cheese ${B}`],
+  "brand chip shell":[`${Br} Locos ${B}`,`Locos ${B}`],"protein as shell":[`Naked ${P} ${B}`],"double layer":[`Double Decker ${B}`,`Double ${B}`],"waffle":[`Waffle ${B}`],"flatbread":[`Flatbread ${B}`],"stuffed crust":[`Stuft ${B}`,`Stuft-Crust ${B}`]};
+ if(M[s])return M[s];const t=tc(s.split(/\s+/).slice(0,2).join(" "));return[`${t} ${B}`,`${t}-Shell ${B}`]}
+function generate(f){
+ const B=tc(f.base),B2=f.base2?tc(f.base2):"",P=prot(f),A=adjs(f),A1=A[0]||"Cheesy",A2=A[1]||"",has=t=>f.traits.includes(t);
+ const hot=!["dessert","drink","snack","sauce"].includes(f.cat),plural=/s$/i.test(f.base)||has("shareable"),out=[],add=(k,...ns)=>ns.forEach(n=>{if(n)out.push({n:n.replace(/\s+/g," ").trim(),k})});
+ if(B2){const bl=blends(f.base,f.base2).concat(blends(f.base2,f.base)).map(tc);bl.forEach(w=>out.push({n:w,k:"mash",blend:1}));if(bl[0])add("mash",`${A1} ${bl[0]}`)}
+ suffixes(f.base,plural).forEach(w=>out.push({n:tc(w),k:"mash",sfx:1}));
+ add("adj",`${A1} ${B}`,A2&&`${A1} ${A2} ${B}`,A2&&`${A2} ${B}`);
+ if(has("crunchy"))add("adj",`${A1==="Crunchy"?(A2||"Cheesy"):A1} ${B} Crunch`);
+ if(has("dippable"))add("adj",`${A1} ${B} Dippers`,`${B} Dunkers`);
+ add("sup",`${B} Supreme`,P&&`${P} ${B} Supreme`,`${A1} ${B} Supreme`,f.load>=5&&`Double ${B} Supreme`);
+ (LINES[f.line]||[]).forEach(L=>add("line",`${L} ${B}`,P&&`${L} ${P} ${B}`,`${L} ${A1} ${B}`));
+ if(P){const fl=A1==="Cheesy"?(A2||"Chipotle"):A1;add("pro",`${P} ${B}`,`Grilled ${P} ${B}`,`${P} ${fl} ${B}`,hot&&(has("cheesy")||A.includes("Cheesy"))&&`${P} ${fl} Melt`)}
+ shellWords(f,B).forEach(n=>add("shell",n));
+ if(f.brand)add("collab",`${f.brand} Locos ${B}`,`${f.brand} ${B}`,`${f.brand} ${A1} ${B}`,`${f.brand} ${B} Crunch`);
+ const s0=out.length;
+ if(f.load>=4)add("size",`Grande ${B}`,`XXL ${B}`,!has("sweet")&&`Beefy ${f.load+1}-Layer ${B}`);
+ if(has("shareable"))add("size",`${B} Party Pack`,`Grande ${B} Box`);
+ if(f.price==="value")add("size",`Mini ${B}`,`${B} Bites`,`${B} Slider`);
+ if(f.price==="box")add("size",`${B} Cravings Box`,`${B} Big Box`);
+ if(out.length===s0)add("size",`Grande ${B}`);
+ if(B2)add("hyb",`${B2} ${B}`,`${B} ${B2}`);
+ if(!isMex(f.base))add("hyb",`Mexican ${B}`,...(["dessert","drink"].includes(f.cat)||has("sweet")?[`Fiesta ${B}`,`Cantina ${B}`]:[`Nacho ${B}`,`Taco ${B}`,`Crunchwrap ${B}`]));else add("hyb",`${B} Fries`,`${B} Pizza`);
+ if(f.heat>=3)HEAT[f.heat].forEach(w=>add("heat",`${w} ${B}`,P&&`${w} ${P} ${B}`));
+ add("hype",`Loaded ${A1} ${B}`,hot&&`${B} Stacker`,hot&&`${A1} ${B} Melt`,`Grilled Stuft ${B}`,`Big ${A1} ${B}`);
+ return out}
+function score(c,W,f,r){const n=c.n,words=n.split(" "),low=n.toLowerCase(),letters=low.replace(/[^a-z]/g,"");
+ for(const m of MENU){if(m.toLowerCase()===low&&!(f.brand&&low===f.brand.toLowerCase()))return null}
+ const fit=W[c.k]*4*(c.sfx&&f.base2?0.7:1);
+ let say=20-(letters.match(/[^aeiouy]{4,}/g)||[]).length*4;
+ if(words.length>4)say-=6*(words.length-4);if(words.length===1&&letters.length>12)say-=4;
+ const syl=words.reduce((s,w)=>s+chunks(w).length,0);if(syl>8)say-=(syl-8)*2;
+ if(new Set(words.map(w=>w.toLowerCase())).size<words.length)say-=10;say=Math.max(0,say);
+ const len=n.length<=20?15:Math.max(0,15-(n.length-20)*1.2);
+ let tb=0;SIG.forEach(s=>{if(low.includes(s))tb+=6});
+ if(/(itos?|itas?|adilla|arito|alupa|ada)\b/.test(low))tb+=9;
+ for(let i=1;i<words.length;i++)if(words[i][0]===words[i-1][0]){tb+=6;break}
+ if(c.k==="mash"&&words.length===1)tb+=c.blend?11:5;tb=Math.min(25,tb);
+ let d=0;if(f.desc){const tk=new Set(f.desc.toLowerCase().match(/[a-z]{4,}/g)||[]);words.forEach(w=>{if(tk.has(w.toLowerCase()))d+=2});d=Math.min(6,d)}
+ let clash="",pen=0;for(const m of MENU){const ml=m.toLowerCase();if((ml.includes(" ")&&low.includes(ml))||(low.length>6&&ml.includes(low))){clash=m;pen=8;break}}
+ const total=Math.round(Math.max(1,Math.min(99,fit+say+len+tb+d-pen+(r()*5-2.5))));
+ return{...c,total,fit,say,len,tb,clash}}
+function rank(f,seed){const W=weights(f),r=rng(seed),seen=new Set(),all=[];
+ for(const c of generate(f)){const k=c.n.toLowerCase();if(seen.has(k))continue;seen.add(k);const s=score(c,W,f,r);if(s)all.push(s)}
+ all.sort((a,b)=>b.total-a.total);const top=[],per={};
+ for(const s of all){if((per[s.k]||0)>=2)continue;per[s.k]=(per[s.k]||0)+1;top.push(s);if(top.length===5)break}
+ return{W,top,count:all.length}}
+/*END*/
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TRAITS=["crunchy","soft","cheesy","dippable","shareable","handheld","sweet","grilled","stuffed","layered"];
+const FLAVS=["nacho cheese","spicy","smoky","creamy","chipotle","ranch","lime","cinnamon","garlic","sweet chili"];
+$("traits").innerHTML=TRAITS.map(t=>`<label><input type="checkbox" name="trait" value="${t}">${t}</label>`).join("");
+$("flavs").innerHTML=FLAVS.map(t=>`<label><input type="checkbox" name="flav" value="${t}">${t}</label>`).join("");
+const GUIDE=[["mash","Two items fused into one coined word, start of one plus end of the other.","Quesarito, Enchirito, Quesalupa"],["adj","A texture or flavor word leads the base item.","Cheesy Gordita Crunch, Crunchy Taco, Spicy Potato Soft Taco"],["sup","Base item plus Supreme means more toppings.","Crunchwrap Supreme, Taco Supreme, Burrito Supreme"],["line","A lifestyle or regional line word goes up front.","Cantina Chicken Bowl, Fresco Soft Taco, Power Menu Bowl"],["pro","The protein leads the name.","Steak Quesadilla, Chicken Chipotle Melt"],["shell","The shell or wrapper is the hero.","Naked Chicken Chalupa, Toasted Cheddar Chalupa, Double Decker Taco"],["collab","A partner brand is stamped on.","Doritos Locos Tacos, Cheetos Crunchwrap Slider, Cinnabon Delights"],["size","Size and value words signal more or less.","XXL Grilled Stuft Burrito, Beefy 5-Layer Burrito, Big Box"],["hyb","A non-Mexican food word gets borrowed.","Mexican Pizza, Nacho Fries, Waffle Taco"],["heat","Heat and sauce words call out the burn.","Volcano Taco, Fiery Doritos Locos Tacos"],["hype","Limited-time hype words.","Grilled Stuft Burrito, Cheesy Roll Up, Chicken Chipotle Melt"]];
+$("gbody").innerHTML=GUIDE.map(([k,h,e])=>`<tr><td><span class="tag" style="background:${BK[k][1]}">${BK[k][0]}</span></td><td>${h}</td><td><em>${e}</em></td></tr>`).join("");
+const PRE={chips:{base:"chips",base2:"",cat:"snack",shell:"none",protein:"",traits:["crunchy","dippable","shareable"],flavs:["nacho cheese","spicy"],flavx:"",heat:3,load:2,line:"core",brand:"",price:"value",launch:"lto",desc:"Crunchy tortilla chips dusted in spicy nacho seasoning"},
+ mash:{base:"chalupa",base2:"quesadilla",cat:"handheld",shell:"toasted cheese",protein:"steak",traits:["cheesy","grilled","handheld"],flavs:["chipotle","creamy"],flavx:"",heat:2,load:4,line:"cantina",brand:"",price:"premium",launch:"lto",desc:"A chalupa shell grilled shut like a quesadilla with steak and melty cheese"},
+ dessert:{base:"churro",base2:"waffle",cat:"dessert",shell:"none",protein:"",traits:["sweet","crunchy","shareable"],flavs:["cinnamon"],flavx:"caramel",heat:1,load:3,line:"latenight",brand:"",price:"value",launch:"lto",desc:"Churro dough pressed in a waffle iron with caramel dip"},
+ bfast:{base:"burrito",base2:"",cat:"handheld",shell:"stuffed crust",protein:"sausage",traits:["handheld","grilled","stuffed"],flavs:["creamy","smoky"],flavx:"",heat:2,load:4,line:"breakfast",brand:"",price:"core",launch:"perm",desc:"Grilled breakfast burrito stuffed with sausage, egg and hash browns"},
+ collab:{base:"taco",base2:"",cat:"handheld",shell:"brand chip shell",protein:"beef",traits:["crunchy","cheesy"],flavs:["spicy","lime"],flavx:"",heat:5,load:3,line:"core",brand:"Takis",price:"core",launch:"lto",desc:"A taco shell made from rolled chili lime chips"}};
+let seed=7,cooked=0;try{cooked=+localStorage.getItem("teebCooked")||0}catch(e){}
+function setForm(p){for(const k of ["base","base2","cat","shell","protein","flavx","heat","load","line","brand","price","launch","desc"])$(k).value=p[k];
+ document.querySelectorAll("input[name=trait]").forEach(i=>i.checked=p.traits.includes(i.value));
+ document.querySelectorAll("input[name=flav]").forEach(i=>i.checked=p.flavs.includes(i.value))}
+function readForm(){const v=id=>$(id).value.trim(),ch=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(e=>e.value);
+ return{base:v("base")||"snack",base2:v("base2"),cat:v("cat"),shell:v("shell"),protein:v("protein"),traits:ch("trait"),
+  flavors:ch("flav").concat(v("flavx").split(",").map(s=>s.trim()).filter(Boolean)),heat:+$("heat").value,load:+$("load").value,
+  line:v("line"),brand:v("brand"),price:v("price"),lto:v("launch")==="lto",desc:v("desc")}}
+function why(c,f){const A=adjs(f);return{mash:f.base2?`You mashed ${f.base} with ${f.base2}, so the blender fused them by syllables.`:`The word builder gave "${f.base}" a Spanish-style ending.`,
+ adj:`Your traits and flavors (${A.slice(0,3).join(", ")||"cheesy"}) lead the name.`,sup:`Loadedness ${f.load}/5 earns the Supreme upgrade.`,
+ line:`The ${$("line").selectedOptions[0].text} line puts its word up front.`,pro:`${prot(f)} leads, protein first.`,shell:`The shell twist is the star of the show.`,
+ collab:`${f.brand} gets top billing as the partner.`,size:`Size, sharing and price tier push size and value words.`,
+ hyb:`"${f.base}" borrows across food worlds, the Mexican Pizza move.`,heat:`Heat ${f.heat}/5 unlocks the hot words.`,
+ hype:f.lto?`A limited-time launch boosts hype words.`:`Hype words fit a loud launch.`}[c.k]}
+const meter=(l,v,m)=>`<div class="m"><b><span>${l}</span><span>${Math.round(v)}/${m}</span></b><div class="track"><div class="fill" style="width:${Math.round(v/m*100)}%"></div></div></div>`;
+let champ="";
+function run(bump){const f=readForm(),{W,top,count}=rank(f,seed);$("heato").textContent=f.heat+"/5";$("loado").textContent=f.load+"/5";
+ if(bump){cooked+=count;try{localStorage.setItem("teebCooked",cooked)}catch(e){}}
+ $("count").textContent="COOKED "+String(cooked).padStart(6,"0");$("fried").textContent=`${count} FRIED`;
+ const c=top[0];if(!c){$("cname").textContent="Add a base word";return}
+ champ=c.n;$("cname").textContent=c.n;$("ctag").textContent=BK[c.k][0];$("ctag").style.background=BK[c.k][1];$("cscore").textContent=c.total+"/100";
+ $("why").textContent=why(c,f)+(c.clash?` Heads up: close to ${c.clash}.`:"");
+ $("meters").innerHTML=meter("Bucket fit",c.fit,40)+meter("Sayability",c.say,20)+meter("Taco-ness",c.tb,25)+meter("Length",c.len,15);
+ $("ranks").innerHTML=top.slice(1).map((s,i)=>`<tr><td class="rk">#${i+2}</td><td><span class="nm">${esc(s.n)}</span>${s.clash?`<span class="warn">Close to ${esc(s.clash)}</span>`:""}<br><span class="tag" style="background:${BK[s.k][1]}">${BK[s.k][0]}</span></td><td class="sc">${s.total}</td></tr>`).join("");
+ $("weights").innerHTML=Object.keys(BK).sort((a,b)=>W[b]-W[a]).map(k=>`<div class="wrow"><span>${BK[k][0]}</span><div class="track"><div class="fill" style="width:${W[k]*10}%"></div></div><span>${W[k].toFixed(1)}</span></div>`).join("")}
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",1800)}
+$("lab").addEventListener("input",()=>run(false));$("lab").addEventListener("change",()=>run(false));
+$("lab").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{setForm(PRE[b.dataset.p]);seed=7;run(true)}));
+$("reroll").addEventListener("click",()=>{seed=Math.floor(Math.random()*1e9);run(true);toast("FRESH BATCH!")});
+$("copy").addEventListener("click",()=>{navigator.clipboard.writeText(champ).then(()=>toast("COPIED: "+champ),()=>toast("Copy blocked, select the name"))});
+const TACO=["...g..r..g..o..g.r....","..ggogggrggggoggggrg..",".gggggggggggggggggggg.","kYYYYYYYYYYYYYYYYYYYYk","kYYYWWYYYYYYYYYWWYYYYk",".kYYWKYYYYYYYYYWKYYYk.",".kYYYYYYYYYYYYYYYYYYk.","..kYOYYYKYYYYKYYYOYk..","..kYYYYYYKKKKYYYYYYk..","...kYYOYYYYYYYYOYYk...","....kkYYYYYYYYYYkk....","......kkkkkkkkkk......"];
+const PC={Y:"#ffd23f",O:"#f28c28",g:"#3ec94a",r:"#e8333a",o:"#ffb000",k:"#1a0526",W:"#fff",K:"#000"};
+$("taco").innerHTML=TACO.map((row,y)=>[...row].map((c,x)=>PC[c]?`<rect x="${x}" y="${y}" width="1" height="1" fill="${PC[c]}"/>`:"").join("")).join("");
+setForm(PRE.chips);run(false);
+}
+</script>
+</body>
+</html>
